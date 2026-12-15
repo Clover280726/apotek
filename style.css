@@ -1,0 +1,158 @@
+/* =========================
+   GLOBAL
+========================= */
+
+body {
+    background-color: #f4f6f9;
+}
+
+/* =========================
+   SIDEBAR
+========================= */
+
+.sidebar {
+    min-height: 100vh;
+    background-color: #1e293b;
+}
+
+.sidebar h4 {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.sidebar h4::before {
+    content: "";
+    display: inline-grid;
+    flex: 0 0 36px;
+    width: 36px;
+    height: 36px;
+    background-image: url("/apotek/logo.png");
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: contain;
+}
+
+.sidebar a {
+    display: block;
+    color: white;
+    text-decoration: none;
+    padding: 12px 15px;
+    border-radius: 6px;
+    margin-bottom: 5px;
+}
+
+.sidebar a:hover {
+    background-color: #334155;
+}
+
+.sidebar .active {
+    background-color: #2563eb;
+}
+
+/* =========================
+   CARD
+========================= */
+
+.card-dashboard,
+.card {
+    border: none;
+    border-radius: 12px;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.05);
+}
+
+/* =========================
+   TABLE
+========================= */
+
+.table {
+    vertical-align: middle;
+}
+
+/* =========================
+   PRINT
+========================= */
+
+@media print {
+    .sidebar,
+    .btn,
+    .no-print {
+        display: none !important;
+    }
+
+    body {
+        background-color: white;
+    }
+
+    .col-md-9,
+    .col-lg-10 {
+        width: 100%;
+    }
+
+    .card {
+        box-shadow: none;
+    }
+}
+
+/* =========================
+   RESPONSIVE PATCH
+   ========================= */
+* { box-sizing: border-box; }
+html, body { max-width: 100%; }
+body { margin: 0; overflow-x: hidden; }
+img, video, canvas, svg { max-width: 100%; height: auto; }
+main, .content, .content-area, .container, .container-fluid, .row, [class*=col-] { min-width: 0; }
+.form-control, .form-select, input, select, textarea { max-width: 100%; }
+.table-responsive { width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+
+@media (max-width: 991.98px) {
+    .sidebar { min-height: auto; height: auto; }
+    .sidebar a { padding: 10px 12px; }
+    .container-fluid { padding-left: 14px; padding-right: 14px; }
+}
+
+@media (max-width: 767.98px) {
+    body { font-size: 14px; }
+    h1 { font-size: 1.55rem; }
+    h2 { font-size: 1.35rem; }
+    h3 { font-size: 1.15rem; }
+    .p-4 { padding: 1rem !important; }
+    .sidebar { min-height: 0; }
+    .sidebar a { margin-bottom: 4px; }
+    .table:not(.table-layout-fixed) { display: block; width: 100%; overflow-x: auto; white-space: nowrap; }
+    .btn { white-space: normal; }
+    .card { margin-bottom: 1rem; }
+    .d-flex { flex-wrap: wrap; }
+}
+
+@media (max-width: 575.98px) {
+    .container-fluid { padding-left: 10px; padding-right: 10px; }
+    .card-body { padding: 0.9rem; }
+    .btn { width: auto; max-width: 100%; }
+    .form-control, .form-select { font-size: 16px; }
+}
+
+
+/* Tombol hamburger untuk navigasi mobile */
+.mobile-menu-toggle {
+    display: none;
+    align-items: center;
+    gap: 8px;
+    margin: 12px 0;
+    padding: 10px 15px;
+    border: 0;
+    border-radius: 8px;
+    background: #1e293b;
+    color: #fff;
+    font-weight: 600;
+    cursor: pointer;
+}
+.hamburger-icon { font-size: 1.15rem; line-height: 1; }
+@media (max-width: 767.98px) {
+    .mobile-menu-toggle { display: inline-flex; }
+    #appSidebar { display: none; width: 100%; flex: 0 0 100%; max-width: 100%; min-height: auto; }
+    #appSidebar.mobile-sidebar-open { display: block; }
+}
+@media (min-width: 768px) {
+    #appSidebar { display: block !important; }
+}
